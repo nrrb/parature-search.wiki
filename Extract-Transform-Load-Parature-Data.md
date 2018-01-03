@@ -3,7 +3,7 @@
 In order to run these processing scripts, you'll need to install the Python prerequisites. I recommend creating a virtualenv, activating it, and installing the requirements within that. Within the `scripts/dataprocessing` folder there is a [requirements.txt](https://github.com/tothebeat/parature-search/blob/master/scripts/dataprocessing/requirements.txt) file detailing all of the Python requirements. On an Ubuntu system where `virtualenv` is already installed, you can do the following:
 
 ```bash
-cd data/processing
+cd scripts/dataprocessing
 virtualenv -p python3 venv && source venv/bin/activate
 pip install -r requirements.txt
 ```
