@@ -34,7 +34,7 @@ Current Files:
 
 ### Processing Data from Parature
 
-There's a great deal of cleanup we need to do, which is all wrapped up in this shell script [scripts/compile_and_process_20171214.sh](scripts/compile_and_process_20171214.sh), which relies on a few Python scripts as well. The output of this script are single files in the `compiled` folder:
+There's a great deal of cleanup we need to do, which is all wrapped up in this shell script [compile_and_process_20171214.sh](https://github.com/tothebeat/parature-search/blob/master/scripts/dataprocessing/compile_and_process_20171214.sh), which relies on a few Python scripts as well. The output of this script are single files in the `compiled` folder:
 
 ```
 compiled
@@ -76,18 +76,18 @@ export DB_HOST=paratureticketsearch.c26bapazda4l.us-west-2.rds.amazonaws.com
 
 If there is any table in the PostgreSQL database already, then the tables should be dropped. In this import process, they appear first in the `import` schema ("schema" is a PostgreSQL thing) and then re-processed for use by Django in the `public` schema. The following two SQL scripts will drop the tables in those schemas:
 
-1. [scripts/drop_imported_tables.sql](scripts/drop_imported_tables.sql)
-2. [scripts/drop_public_tables.sql](scripts/drop_public_tables.sql)
+1. [drop_imported_tables.sql](https://github.com/tothebeat/parature-search/blob/master/scripts/dataprocessing/drop_imported_tables.sql)
+2. [drop_public_tables.sql](https://github.com/tothebeat/parature-search/blob/master/scripts/dataprocessing/drop_public_tables.sql)
 
 You can then use the following shell scripts to run those SQL scripts on the database, to drop the tables:
 
-1. [scripts/drop_imported_tables_rds.sh](scripts/drop_imported_tables_rds.sh)
-2. [scripts/drop_public_tables_rds.sh](scripts/drop_public_tables_rds.sh)
+1. [drop_imported_tables_rds.sh](https://github.com/tothebeat/parature-search/blob/master/scripts/dataprocessing/drop_imported_tables_rds.sh)
+2. [drop_public_tables_rds.sh](https://github.com/tothebeat/parature-search/blob/master/scripts/dataprocessing/drop_public_tables_rds.sh)
 
 #### Load Data into PostgreSQL
 
 TODO
-Run [scripts/psql_import_rds_20171214.sh](scripts/psql_import_rds_20171214.sh).
+Run [psql_import_rds_20171214.sh](https://github.com/tothebeat/parature-search/blob/master/scripts/dataprocessing/psql_import_rds_20171214.sh).
 
 #### Clean Up Data in PostgreSQL
 
@@ -100,7 +100,7 @@ There's a bit of cleanup we need to do in PostgreSQL, as the data is loaded all 
 5. Create foreign key relations between `customer` and `ticket_details` tables, and between `ticket_details` and `ticket_history`.
 6. Convert the columns in `ticket_details`, `ticket_history`, and `customer` with dates in them from text formats to timestamp formats recognized by PostgreSQL as representing date and time.
 
-This is accomplished with the SQL script [scripts/clean_imported_tables.sql](scripts/clean_imported_tables.sql).
+This is accomplished with the SQL script [clean_imported_tables.sql](https://github.com/tothebeat/parature-search/blob/master/scripts/dataprocessing/clean_imported_tables.sql).
 
-You can apply this SQL script to the server with [scripts/clean_imported_tables_rds.sh](scripts/clean_imported_tables_rds.sh).
+You can apply this SQL script to the server with [clean_imported_tables_rds.sh](https://github.com/tothebeat/parature-search/blob/master/scripts/dataprocessing/clean_imported_tables_rds.sh).
 
