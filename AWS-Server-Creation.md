@@ -8,7 +8,7 @@ These are the rough values you need for setting up AWS RDS (database) and EC2 (a
 
 1. Click `Launch Instance`.
 2. Select `Ubuntu Server 16.04 LTS (HVM), SSD Volume Type - ami-0def3275`.
-3. Choose `t2.micro`. Then click `Next: Configure Instance Details`.
+3. Choose `r4.large`. Then click `Next: Configure Instance Details`.
 4. Configure Instance Details:
     1. Number of instances: `1`
     2. Network: `vpc-e0d21099`
@@ -45,7 +45,7 @@ These are the rough values you need for setting up AWS RDS (database) and EC2 (a
 3. Instance specifications:
     1. License model: `postgresql-license`
     2. DB engine version: `PostgreSQL 9.6.3-R1`
-    3. DB instance class: `db.t2.micro - 1 vCPU, 1 GiB RAM`
+    3. DB instance class: `db.m4.large - 2 vCPU, 8 GiB RAM`
     4. Allocated storage: `20 GB`
     5. DB instance identifier: `paratureticketsearch`
     6. Master username: _Pick and store a username, will be used as `DB_USER` in setup_
