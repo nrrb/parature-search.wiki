@@ -42,7 +42,7 @@ Current Files:
 
 ### Processing Data from Parature
 
-There's a great deal of cleanup we need to do, which is all wrapped up in this shell script [compile_and_process_20171214.sh](https://github.com/lovingawareness/parature-search/blob/master/scripts/dataprocessing/compile_and_process_20171214.sh), which relies on a few Python scripts as well. The output of this script are single files in the `compiled` folder:
+There's a great deal of cleanup we need to do, which is all wrapped up in this shell script [compile_and_process_20180509.sh](https://raw.githubusercontent.com/lovingawareness/parature-search/master/scripts/dataprocessing/compile_and_process_20180509.sh), which relies on a few Python scripts as well. The output of this script are single files in the `compiled` folder:
 
 ```
 compiled
