@@ -1,6 +1,6 @@
 ## Extract/Transform/Load Process
 
-In order to run these processing scripts, you'll need to install the Python prerequisites. I recommend creating a virtualenv, activating it, and installing the requirements within that. Within the `scripts/dataprocessing` folder there is a [requirements.txt](https://github.com/tothebeat/parature-search/blob/master/scripts/dataprocessing/requirements.txt) file detailing all of the Python requirements. On an Ubuntu system where `virtualenv` is already installed, you can do the following:
+In order to run these processing scripts, you'll need to install the Python prerequisites. I recommend creating a virtualenv, activating it, and installing the requirements within that. Within the `scripts/dataprocessing` folder there is a [requirements.txt](https://github.com/lovingawareness/parature-search/blob/master/scripts/dataprocessing/requirements.txt) file detailing all of the Python requirements. On an Ubuntu system where `virtualenv` is already installed, you can do the following:
 
 ```bash
 cd scripts/dataprocessing
@@ -42,7 +42,7 @@ Current Files:
 
 ### Processing Data from Parature
 
-There's a great deal of cleanup we need to do, which is all wrapped up in this shell script [compile_and_process_20171214.sh](https://github.com/tothebeat/parature-search/blob/master/scripts/dataprocessing/compile_and_process_20171214.sh), which relies on a few Python scripts as well. The output of this script are single files in the `compiled` folder:
+There's a great deal of cleanup we need to do, which is all wrapped up in this shell script [compile_and_process_20171214.sh](https://github.com/lovingawareness/parature-search/blob/master/scripts/dataprocessing/compile_and_process_20171214.sh), which relies on a few Python scripts as well. The output of this script are single files in the `compiled` folder:
 
 ```
 compiled
@@ -84,18 +84,18 @@ export DB_HOST=paratureticketsearch.c26bapazda4l.us-west-2.rds.amazonaws.com
 
 If there is any table in the PostgreSQL database already, then the tables should be dropped. In this import process, they appear first in the `import` schema ("schema" is a PostgreSQL thing) and then re-processed for use by Django in the `public` schema. The following two SQL scripts will drop the tables in those schemas:
 
-1. [drop_imported_tables.sql](https://github.com/tothebeat/parature-search/blob/master/scripts/dataprocessing/drop_imported_tables.sql)
-2. [drop_public_tables.sql](https://github.com/tothebeat/parature-search/blob/master/scripts/dataprocessing/drop_public_tables.sql)
+1. [drop_imported_tables.sql](https://github.com/lovingawareness/parature-search/blob/master/scripts/dataprocessing/drop_imported_tables.sql)
+2. [drop_public_tables.sql](https://github.com/lovingawareness/parature-search/blob/master/scripts/dataprocessing/drop_public_tables.sql)
 
 You can then use the following shell scripts to run those SQL scripts on the database, to drop the tables:
 
-1. [drop_imported_tables_rds.sh](https://github.com/tothebeat/parature-search/blob/master/scripts/dataprocessing/drop_imported_tables_rds.sh)
-2. [drop_public_tables_rds.sh](https://github.com/tothebeat/parature-search/blob/master/scripts/dataprocessing/drop_public_tables_rds.sh)
+1. [drop_imported_tables_rds.sh](https://github.com/lovingawareness/parature-search/blob/master/scripts/dataprocessing/drop_imported_tables_rds.sh)
+2. [drop_public_tables_rds.sh](https://github.com/lovingawareness/parature-search/blob/master/scripts/dataprocessing/drop_public_tables_rds.sh)
 
 #### Load Data into PostgreSQL
 
 TODO
-Run [psql_import_rds_20171214.sh](https://github.com/tothebeat/parature-search/blob/master/scripts/dataprocessing/psql_import_rds_20171214.sh).
+Run [psql_import_rds_20171214.sh](https://github.com/lovingawareness/parature-search/blob/master/scripts/dataprocessing/psql_import_rds_20171214.sh).
 
 #### Clean Up Data in PostgreSQL
 
@@ -108,7 +108,7 @@ There's a bit of cleanup we need to do in PostgreSQL, as the data is loaded all 
 5. Create foreign key relations between `customer` and `ticket_details` tables, and between `ticket_details` and `ticket_history`.
 6. Convert the columns in `ticket_details`, `ticket_history`, and `customer` with dates in them from text formats to timestamp formats recognized by PostgreSQL as representing date and time.
 
-This is accomplished with the SQL script [clean_imported_tables.sql](https://github.com/tothebeat/parature-search/blob/master/scripts/dataprocessing/clean_imported_tables.sql).
+This is accomplished with the SQL script [clean_imported_tables.sql](https://github.com/lovingawareness/parature-search/blob/master/scripts/dataprocessing/clean_imported_tables.sql).
 
-You can apply this SQL script to the server with [clean_imported_tables_rds.sh](https://github.com/tothebeat/parature-search/blob/master/scripts/dataprocessing/clean_imported_tables_rds.sh).
+You can apply this SQL script to the server with [clean_imported_tables_rds.sh](https://github.com/lovingawareness/parature-search/blob/master/scripts/dataprocessing/clean_imported_tables_rds.sh).
 
