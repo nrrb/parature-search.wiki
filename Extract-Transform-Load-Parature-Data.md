@@ -76,8 +76,8 @@ Using an Amazon Web Services RDS database instance, you might have something mor
 ```
 export DB_NAME=parature
 export DB_USER=paraturedb
-export DB_PASS=5016,perfect,chair,hawaii,FISH,oslo,PERU,5812::::::::::::::::::
-export DB_HOST=paratureticketsearch.c26bapazda4l.us-west-2.rds.amazonaws.com
+export DB_PASS=sillyfacemcgee
+export DB_HOST=paratureticketsearch.blortgalort.us-west-2.rds.amazonaws.com
 ```
 
 #### Drop Existing Tables
