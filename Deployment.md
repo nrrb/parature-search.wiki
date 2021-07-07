@@ -31,7 +31,7 @@ sudo -H pip3 install virtualenv
 
 ```bash
 cd ~
-git clone https://github.com/tothebeat/parature-search.git parature_search
+git clone https://github.com/lovingawareness/parature-search.git parature_search
 cd parature_search
 virtualenv -p python3 venv && source venv/bin/activate
 pip install -r requirements.txt
